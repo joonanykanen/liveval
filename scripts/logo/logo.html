@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/chessground/assets/chessground.base.css" />
+<link rel="stylesheet" href="../../node_modules/chessground/assets/chessground.brown.css" />
+<link rel="stylesheet" href="../../node_modules/chessground/assets/chessground.cburnett.css" />
+<style>
+  body {
+    margin: 0;
+  }
+  #board {
+    width: 4096px;
+    height: 4096px;
+  }
+</style>
+<div id="board"></div>
+<script type="module">
+  import { Chessground } from "../../node_modules/chessground/dist/chessground.js";
+  // Logo position: black king c5, engine arrow c5-d6, no highlights.
+  Chessground(document.getElementById("board"), {
+    fen: "8/8/8/2k5/8/8/8/4K3 w - - 0 1",
+    coordinates: false,
+    viewOnly: true,
+    animation: { enabled: false },
+    drawable: { enabled: true, autoShapes: [{ orig: "c5", dest: "d6", brush: "green" }] },
+  });
+</script>

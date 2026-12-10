@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-wordmark.svg" alt="liveval" width="480">
+  <img src="assets/logo-banner.png" alt="liveval" width="480">
 </p>
 
 # liveval
