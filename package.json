@@ -1,8 +1,8 @@
 {
   "name": "liveval",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Live chess analysis for Lichess games and broadcasts.",
-  "author": "joonanykanen",
+  "author": "Joonany Kanen <joonanykanen@users.noreply.github.com>",
   "packageManager": "pnpm@10.28.2",
   "private": true,
   "main": "out/main/index.js",
