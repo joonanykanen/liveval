@@ -3,15 +3,18 @@ export type Target =
   | { kind: "game"; gameId: string };
 
 const ID = /^[A-Za-z0-9]{8}$/;
+// Lichess resolves game ids longer than 8 chars by their first 8 chars.
+const GAME_ID = /^[A-Za-z0-9]{8,}$/;
 
 // Paths that are 8 alphanumeric chars but not games.
 const NON_GAME = new Set(["training"]);
 
 export function parseLink(raw: string): Target {
   const s = raw.trim();
-  if (ID.test(s)) {
-    if (NON_GAME.has(s.toLowerCase())) throw new Error("Not a Lichess game or broadcast link");
-    return { kind: "game", gameId: s };
+  if (GAME_ID.test(s)) {
+    const id = s.slice(0, 8);
+    if (NON_GAME.has(id.toLowerCase())) throw new Error("Not a Lichess game or broadcast link");
+    return { kind: "game", gameId: id };
   }
 
   let url: URL;
@@ -40,14 +43,14 @@ export function parseLink(raw: string): Target {
 
   if (parts[0] === "game") {
     const id = parts[1] === "export" ? parts[2] : parts[1];
-    if (!id || !ID.test(id)) {
+    if (!id || !GAME_ID.test(id)) {
       throw new Error("Bad game link");
     }
-    return { kind: "game", gameId: id };
+    return { kind: "game", gameId: id.slice(0, 8) };
   }
 
-  if (parts.length === 1 && ID.test(parts[0]) && !NON_GAME.has(parts[0].toLowerCase())) {
-    return { kind: "game", gameId: parts[0] };
+  if (parts.length === 1 && GAME_ID.test(parts[0]) && !NON_GAME.has(parts[0].slice(0, 8).toLowerCase())) {
+    return { kind: "game", gameId: parts[0].slice(0, 8) };
   }
 
   throw new Error("Not a Lichess game or broadcast link");

@@ -46,6 +46,15 @@ test("parseInfo reads mate, wdl, and tbhits", () => {
   assert.equal(r.multipv, 2);
 });
 
+test("parseInfo flips scores to white perspective when black to move", () => {
+  const cp = "info depth 10 multipv 1 score cp 500 pv e2e4";
+  assert.equal(parseInfo(cp)?.scoreCp, 500);
+  assert.equal(parseInfo(cp, true)?.scoreCp, -500);
+  const mate = "info depth 10 multipv 1 score mate 3 pv e2e4";
+  assert.equal(parseInfo(mate)?.scoreMate, 3);
+  assert.equal(parseInfo(mate, true)?.scoreMate, -3);
+});
+
 test("parseInfo drops depth-only progress lines", () => {
   assert.equal(parseInfo("info depth 25 currmove g1f3 currmovenumber 3"), null);
 });

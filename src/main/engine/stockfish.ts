@@ -23,7 +23,8 @@ export interface RawInfo {
 }
 
 // Parses one UCI info line. Defensive: unknown or missing fields are ignored.
-export function parseInfo(line: string): RawInfo | null {
+// SF scores are from the side-to-move's perspective; blackToMove flips them to white's.
+export function parseInfo(line: string, blackToMove = false): RawInfo | null {
   if (!line.startsWith("info ")) return null;
   const t = line.trim().split(/\s+/);
   let depth = 0;
@@ -53,6 +54,10 @@ export function parseInfo(line: string): RawInfo | null {
       pvUci = t.slice(i + 1);
       break;
     } else if (k === "string") break;
+  }
+  if (blackToMove) {
+    if (scoreCp !== undefined) scoreCp = -scoreCp;
+    if (scoreMate !== undefined) scoreMate = -scoreMate;
   }
   // Progress-only lines like "info depth N currmove X" carry nothing to show.
   if (scoreCp === undefined && scoreMate === undefined && !pvUci.length) return null;
@@ -131,6 +136,7 @@ export class Stockfish extends EventEmitter {
   private dirty = false;
   private timer: NodeJS.Timeout | null = null;
   private currentFen = "";
+  private stmBlack = false;
   private stopped = false;
 
   start(enginePath: string, opts: EngineOptions): void {
@@ -175,6 +181,7 @@ export class Stockfish extends EventEmitter {
         if (!this.proc) return;
         // Switch root only once the old search stopped; late info lines belong to it.
         this.currentFen = fen;
+        this.stmBlack = fen.split(" ")[1] === "b";
         this.lines.clear();
         this.dirty = false;
         this.settled = false;
@@ -248,7 +255,7 @@ export class Stockfish extends EventEmitter {
         this.readyWaiter?.resolve();
         this.readyWaiter = null;
       } else if (l.startsWith("info ")) {
-        const raw = parseInfo(l);
+        const raw = parseInfo(l, this.stmBlack);
         if (raw) {
           // A new search emits depth 1 first; deeper lines before it are old-search wind-down.
           if (raw.depth === 1) this.settled = true;

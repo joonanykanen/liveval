@@ -121,7 +121,8 @@ function positionFen(moves: GameSnapshot["moves"], n: number): string {
 }
 
 function analyzeCurrent(g: GameSnapshot): void {
-  if (g.variant !== "Standard") {
+  // Lichess sends the variant key lowercase in stream messages, capitalized in PGN headers.
+  if (g.variant.toLowerCase() !== "standard") {
     send("notice", `Variant "${g.variant}" is not supported for analysis`);
     return;
   }

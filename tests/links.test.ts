@@ -24,6 +24,11 @@ test("game, export, and short links", () => {
   assert.deepEqual(parseLink("https://lichess.org/Ko5vizYc"), { kind: "game", gameId: "Ko5vizYc" });
 });
 
+test("long game ids resolve by their 8-char prefix", () => {
+  assert.deepEqual(parseLink("https://lichess.org/game/qUckPHAjfcrr"), { kind: "game", gameId: "qUckPHAj" });
+  assert.deepEqual(parseLink("https://lichess.org/qUckPHAjfcrr"), { kind: "game", gameId: "qUckPHAj" });
+});
+
 test("rejects foreign, non-game, and malformed links", () => {
   const bad = [
     "training",
