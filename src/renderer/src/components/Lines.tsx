@@ -60,7 +60,8 @@ export const Lines = observer(function Lines() {
       })}
       {best && (
         <div className="lines-foot">
-          {(best.nodes / 1e6).toFixed(1)}M nodes · {(best.timeMs / 1000).toFixed(1)}s
+          {best.nodes >= 1e9 ? `${(best.nodes / 1e9).toFixed(2)}G` : `${(best.nodes / 1e6).toFixed(1)}M`} nodes ·{" "}
+          {(best.timeMs / 1000).toFixed(1)}s
           {best.timeMs > 0 && ` · ${(best.nodes / best.timeMs / 1e3).toFixed(1)}Mn/s`}
         </div>
       )}
