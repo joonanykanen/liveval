@@ -6,6 +6,8 @@
 Live chess analysis for Lichess games and broadcasts. Paste a Lichess link and a local Stockfish engine evaluates the position with MultiPV lines, a Syzygy or Lichess tablebase overlay, and an eval bar.
 </p>
 
+> Inspired by [Sesse's computer](https://analysis.sesse.net), liveval is live engine analysis on your own machine: your engine, your game.
+
 ## Requirements
 
 - Node.js 20 or newer and pnpm
@@ -20,11 +22,7 @@ git clone --depth 1 https://github.com/official-stockfish/Stockfish
 cd Stockfish && make -C src net && make -C src profile-build ARCH=native -j8
 ```
 
-Set the engine path in Settings to `Stockfish/src/stockfish`.
-
-Windows and Linux: download a binary from https://stockfishchess.org/download/, then set its path in the app under Settings. The default path is `stockfish`, resolved from your PATH. The packaged macOS app also probes `/opt/homebrew/bin` and `/usr/local/bin` when the default stays unresolved.
-
-The engine path, threads, hash size, MultiPV count, and Syzygy path live in the app config file under your user data directory.
+Set the engine path in Settings to `Stockfish/src/stockfish`. Windows and Linux can point Settings at a binary from https://stockfishchess.org/download/ instead. The default path is `stockfish`, resolved from your PATH, and the packaged macOS app also probes `/opt/homebrew/bin` and `/usr/local/bin` when the default stays unresolved.
 
 ## Setup
 
