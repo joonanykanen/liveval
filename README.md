@@ -19,7 +19,7 @@ macOS:
 brew install stockfish
 ```
 
-Windows and Linux: download a binary from https://stockfishchess.org/download/, then set its path in the app under Settings. The default path is `stockfish`, resolved from your PATH.
+Windows and Linux: download a binary from https://stockfishchess.org/download/, then set its path in the app under Settings. The default path is `stockfish`, resolved from your PATH. The packaged macOS app also probes `/opt/homebrew/bin` and `/usr/local/bin` when the default stays unresolved.
 
 The engine path, threads, hash size, MultiPV count, and Syzygy path live in the app config file under your user data directory.
 

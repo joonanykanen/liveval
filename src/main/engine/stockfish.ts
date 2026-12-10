@@ -1,4 +1,5 @@
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { existsSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { Chess } from "chess.js";
 import type { EvalLine } from "../../shared/types";
@@ -106,6 +107,15 @@ interface Waiter {
   resolve: () => void;
 }
 
+// GUI launches inherit launchd's PATH, not the shell's; probe common brew prefixes.
+function resolveEngine(p: string): string {
+  if (p !== "stockfish") return p;
+  for (const c of ["/opt/homebrew/bin/stockfish", "/usr/local/bin/stockfish"]) {
+    if (existsSync(c)) return c;
+  }
+  return p;
+}
+
 // UCI child process. Commands are serialized; info lines throttle to ~10 Hz.
 export class Stockfish extends EventEmitter {
   ready = false;
@@ -124,9 +134,9 @@ export class Stockfish extends EventEmitter {
 
   start(enginePath: string, opts: EngineOptions): void {
     this.stopped = false;
-    this.enginePath = enginePath;
+    this.enginePath = resolveEngine(enginePath);
     this.opts = opts;
-    const proc = spawn(enginePath, [], { stdio: ["pipe", "pipe", "pipe"] });
+    const proc = spawn(this.enginePath, [], { stdio: ["pipe", "pipe", "pipe"] });
     this.proc = proc;
     proc.on("error", (err) => this.fail(err));
     proc.on("exit", (code) => {
