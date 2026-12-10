@@ -3,38 +3,23 @@ on:
   push:
     tags: ["v*"]
 jobs:
+  # electron-builder publishes assets to the GitHub release on tag builds via GITHUB_TOKEN.
   linux:
     runs-on: ubuntu-latest
     container: electronuserland/builder:wine
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - run: corepack enable && pnpm install --frozen-lockfile && pnpm build && npx electron-builder --linux
-      - uses: actions/upload-artifact@v4
-        with:
-          name: linux
-          path: |
-            dist/*.AppImage
-            dist/*.deb
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - run: corepack enable && pnpm install --frozen-lockfile && pnpm build && npx electron-builder --mac
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos
-          path: |
-            dist/*.dmg
-            dist/*.zip
-  release:
-    needs: [linux, macos]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: dist
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: dist/**/*
