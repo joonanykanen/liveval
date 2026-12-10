@@ -1,0 +1,59 @@
+<p align="center">
+  <img src="assets/logo-wordmark.svg" alt="liveval" width="480">
+</p>
+
+# liveval
+
+Live chess analysis for Lichess games and broadcasts. Paste a Lichess link and a local Stockfish engine evaluates the position with MultiPV lines, a Syzygy or Lichess tablebase overlay, and an eval bar.
+
+## Requirements
+
+- Node.js 20 or newer and pnpm
+- Stockfish 19 (or newer) as a UCI binary
+
+### Install Stockfish
+
+macOS:
+
+```sh
+brew install stockfish
+```
+
+Windows and Linux: download a binary from https://stockfishchess.org/download/, then set its path in the app under Settings. The default path is `stockfish`, resolved from your PATH.
+
+The engine path, threads, hash size, MultiPV count, and Syzygy path live in the app config file under your user data directory.
+
+## Setup
+
+```sh
+pnpm install
+pnpm dev
+```
+
+`pnpm build` produces the distributable bundles in `out/`.
+
+## Tablebases
+
+Two sources, both optional:
+
+- **Local Syzygy**: download the 5-man tablebase set from https://syzygy-tables.info/ and set the folder path in Settings. Stockfish then plays endgames with tablebase accuracy. The 6-man set is large and not required.
+- **Lichess tablebase API**: the app queries https://tablebase.lichess.ovh for the current position and shows a WDL badge on the last move. This needs no setup.
+
+## Usage
+
+- Paste a game link (`https://lichess.org/<id>`), an export link, or a broadcast link (`https://lichess.org/broadcast/<tour>/<stage>/<round>`). Broadcast links follow the round and list every game in it; picking a game switches the analysis.
+- Live games update as moves arrive. Finished games load through the PGN export endpoint.
+- Arrow keys step through the game. End jumps to the last position.
+- The eval bar shows the Stockfish score. Analysis lines list MultiPV candidates with depth, score, and SAN.
+- Non-standard variants show a notice and skip analysis.
+
+## Development
+
+```sh
+pnpm test        # node --test over tests/
+pnpm typecheck   # tsc for main and renderer configs
+```
+
+## Screenshot
+
+<img src="assets/screenshot.png" alt="liveval analyzing a live broadcast game" width="800">

@@ -1,0 +1,323 @@
+:root {
+  color-scheme: dark;
+  --bg: #161512;
+  --panel: #262421;
+  --panel2: #2c2a27;
+  --text: #c8c3bc;
+  --dim: #8a857d;
+  --accent: #7fa650;
+  --bs: min(calc(100vh - 220px), 640px);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--panel);
+}
+
+.linkbar {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.linkbar input {
+  flex: 1;
+  background: var(--panel2);
+  border: 1px solid #3c3a36;
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+button,
+select {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid #3c3a36;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.followhint {
+  color: var(--dim);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.banner {
+  padding: 6px 12px;
+  background: #3a3527;
+  color: #d8cfa8;
+  font-size: 13px;
+}
+
+.banner.error {
+  background: #46262a;
+  color: #e8a8a8;
+}
+
+main {
+  display: grid;
+  grid-template-columns: auto minmax(320px, 1fr);
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.boardcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.boardrow {
+  display: flex;
+  gap: 8px;
+}
+
+.board {
+  width: var(--bs);
+  height: var(--bs);
+  flex: none;
+}
+
+.evalbar {
+  width: 18px;
+  height: var(--bs);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #3c3a36;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #201e1b;
+}
+
+.evalbar-black {
+  background: #333;
+}
+
+.evalbar-white {
+  background: #eee;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mpv {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: 8px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.sidecol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 320px;
+  min-height: 0;
+}
+
+.lines {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.lines-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dim);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.wdl {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: #3c3a36;
+}
+
+.wdl-win {
+  background: #2e4d2e;
+  color: #b8e0b8;
+}
+
+.wdl-loss {
+  background: #4d2e2e;
+  color: #e0b8b8;
+}
+
+.wdl-draw,
+.wdl-maybe {
+  background: #3a3a4d;
+  color: #c8c8e0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 64px 64px 1fr;
+  gap: 8px;
+  padding: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.line:hover,
+.line.previewing {
+  background: var(--panel2);
+}
+
+.line-score {
+  font-weight: 600;
+}
+
+.line-meta {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.tb {
+  margin-left: 4px;
+  background: #4d4630;
+  color: #e0d4a8;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.line-pv {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lines-empty,
+.lines-foot {
+  color: var(--dim);
+  font-size: 12px;
+  padding: 2px;
+}
+
+.movelist {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 80px;
+}
+
+.movelist.empty {
+  color: var(--dim);
+}
+
+.movelist-head {
+  color: var(--dim);
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 8px;
+}
+
+.live {
+  color: #d9534f;
+}
+
+.movelist-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.movelist .num {
+  color: var(--dim);
+}
+
+.mv {
+  padding: 1px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.mv:hover {
+  background: var(--panel2);
+}
+
+.mv.current {
+  background: #4a4636;
+}
+
+.mv em {
+  font-style: normal;
+  color: var(--dim);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.settings {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.settings summary {
+  cursor: pointer;
+  color: var(--dim);
+}
+
+.settings label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  align-items: center;
+}
+
+.settings input {
+  width: 60%;
+  background: var(--panel2);
+  border: 1px solid #3c3a36;
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
