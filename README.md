@@ -57,3 +57,5 @@ pnpm typecheck   # tsc for main and renderer configs
 ## Screenshot
 
 <img src="assets/screenshot.png" alt="liveval analyzing a live broadcast game" width="800">
+
+Here in this position `h4` is the _only move_ that holds according to the computer. This is highlighted by the only green arrow.
