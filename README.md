@@ -2,9 +2,9 @@
   <img src="assets/logo-banner.png" alt="liveval" width="480">
 </p>
 
-# liveval
-
+<p align="center">
 Live chess analysis for Lichess games and broadcasts. Paste a Lichess link and a local Stockfish engine evaluates the position with MultiPV lines, a Syzygy or Lichess tablebase overlay, and an eval bar.
+</p>
 
 ## Requirements
 
