@@ -74,6 +74,7 @@ function startEngine(): void {
   sf.on("ready", () => {
     engineFails = 0;
     send("notice", null);
+    send("engineName", sf.engineName);
     // Re-push the followed position after a restart or a link opened pre-handshake.
     const g = currentGameId ? games.get(currentGameId) : null;
     if (g && follow) analyzeCurrent(g);
@@ -295,6 +296,7 @@ function clampInt(v: unknown, min: number, max: number, dflt: number): number {
 ipcMain.handle("openLink", (_e, url: string) => openTarget(url));
 ipcMain.handle("getConfig", () => cfg);
 ipcMain.handle("setConfig", async (_e, patch: { enginePath?: string; syzygyPath?: string }) => {
+  const prevPath = cfg.enginePath;
   if (patch.enginePath !== undefined) {
     const p = safePath(patch.enginePath);
     if (p === null) return cfg;
@@ -307,6 +309,8 @@ ipcMain.handle("setConfig", async (_e, patch: { enginePath?: string; syzygyPath?
     engine?.setSyzygyPath(p);
   }
   saveConfig(cfg);
+  // Engine binaries cannot be swapped in-process; restart to apply a new path.
+  if (cfg.enginePath !== prevPath) startEngine();
   return cfg;
 });
 ipcMain.on("selectGame", (_e, gameId: string) => {

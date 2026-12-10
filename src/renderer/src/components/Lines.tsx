@@ -30,7 +30,7 @@ export const Lines = observer(function Lines() {
   return (
     <div className="lines">
       <div className="lines-head">
-        <span>Stockfish</span>
+        <span>{store.engineName || "Stockfish"}</span>
         {store.wdl && store.wdl.category !== "unknown" && (
           <span className={`wdl wdl-${store.wdl.category.replace(/[^a-z-]/g, "")}`}>
             {WDL_LABEL[store.wdl.category] ?? store.wdl.category}
@@ -61,6 +61,7 @@ export const Lines = observer(function Lines() {
       {best && (
         <div className="lines-foot">
           {(best.nodes / 1e6).toFixed(1)}M nodes · {(best.timeMs / 1000).toFixed(1)}s
+          {best.timeMs > 0 && ` · ${(best.nodes / best.timeMs / 1e3).toFixed(1)}Mn/s`}
         </div>
       )}
     </div>

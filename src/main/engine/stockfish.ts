@@ -119,6 +119,7 @@ function resolveEngine(p: string): string {
 // UCI child process. Commands are serialized; info lines throttle to ~10 Hz.
 export class Stockfish extends EventEmitter {
   ready = false;
+  engineName = "";
 
   private proc: ChildProcessWithoutNullStreams | null = null;
   private opts: EngineOptions = { threads: 4, hashMB: 1024, syzygyPath: "" };
@@ -238,7 +239,9 @@ export class Stockfish extends EventEmitter {
     for (const line of split.lines) {
       const l = line.trim();
       if (!l) continue;
-      if (l === "uciok") {
+      if (l.startsWith("id name ")) {
+        this.engineName = l.slice(8).trim();
+      } else if (l === "uciok") {
         this.uciWaiter?.resolve();
         this.uciWaiter = null;
       } else if (l === "readyok") {

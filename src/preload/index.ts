@@ -21,5 +21,6 @@ contextBridge.exposeInMainWorld("api", {
   onLines: (cb: (ls: unknown) => void) => sub("lines", cb),
   onWdl: (cb: (w: unknown) => void) => sub("wdl", cb),
   onNotice: (cb: (m: unknown) => void) => sub("notice", cb),
+  onEngineName: (cb: (n: unknown) => void) => sub("engineName", cb),
   onEngineError: (cb: (m: unknown) => void) => sub("engineError", cb),
 });

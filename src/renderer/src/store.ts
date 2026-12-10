@@ -18,6 +18,7 @@ class Store {
   threads = 4;
   hashMB = 1024;
   enginePath = "stockfish";
+  engineName = "";
   syzygyPath = "";
   engineError: string | null = null;
   notice: string | null = null;
@@ -45,6 +46,7 @@ class Store {
     api.onLines((ls) => runInAction(() => (this.lines = ls)));
     api.onWdl((w) => runInAction(() => (this.wdl = w)));
     api.onNotice((m) => runInAction(() => (this.notice = m)));
+    api.onEngineName((n) => runInAction(() => (this.engineName = n)));
     api.onEngineError((m) => runInAction(() => (this.engineError = m)));
     void api.getConfig().then((c) =>
       runInAction(() => {

@@ -23,6 +23,7 @@ declare global {
       onLines(cb: (ls: EvalLine[]) => void): () => void;
       onWdl(cb: (w: WdlBadge | null) => void): () => void;
       onNotice(cb: (m: string | null) => void): () => void;
+      onEngineName(cb: (n: string) => void): () => void;
       onEngineError(cb: (m: string) => void): () => void;
     };
   }

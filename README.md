@@ -13,11 +13,14 @@ Live chess analysis for Lichess games and broadcasts. Paste a Lichess link and a
 
 ### Install Stockfish
 
-macOS:
+Build from source for the deepest search per second:
 
 ```sh
-brew install stockfish
+git clone --depth 1 https://github.com/official-stockfish/Stockfish
+cd Stockfish && make -C src net && make -C src profile-build ARCH=native -j8
 ```
+
+Set the engine path in Settings to `Stockfish/src/stockfish`.
 
 Windows and Linux: download a binary from https://stockfishchess.org/download/, then set its path in the app under Settings. The default path is `stockfish`, resolved from your PATH. The packaged macOS app also probes `/opt/homebrew/bin` and `/usr/local/bin` when the default stays unresolved.
 
@@ -46,6 +49,12 @@ Two sources, both optional:
 - Arrow keys step through the game. End jumps to the last position.
 - The eval bar shows the Stockfish score. Analysis lines list MultiPV candidates with depth, score, and SAN.
 - Non-standard variants show a notice and skip analysis.
+
+## Tech
+
+- [Electron](https://www.electronjs.org) + [Vite](https://vite.dev) + [React](https://react.dev), state via [mobx](https://mobx.js.org)
+- [chessground](https://github.com/lichess-org/chessground) renders the board; [chess.js](https://github.com/jhlywa/chess.js) handles move legality and SAN
+- [Stockfish](https://github.com/official-stockfish/Stockfish) runs the analysis
 
 ## Development
 
